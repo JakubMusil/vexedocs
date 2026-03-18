@@ -409,7 +409,6 @@
     constructor() {
       this.toggle = document.querySelector('.mobile-menu-toggle');
       this.nav = document.querySelector('.header-nav');
-      this.sidebar = document.querySelector('.sidebar-nav');
       this.overlay = null;
       
       if (this.toggle && this.nav) {
