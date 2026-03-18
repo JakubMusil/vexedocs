@@ -14,7 +14,7 @@
     toc: {
       container: '#toc-list',
       contentSelector: '.user-content',
-      headingSelector: 'h2, h3, h4, h5',
+      headingSelector: 'h2, h3, h4, h5, h6',
       activeClass: 'active',
       scrollOffset: 100
     },
@@ -407,52 +407,56 @@
 
   class MobileNavigation {
     constructor() {
-      this.init();
-    }
-
-    init() {
-      // Create mobile menu toggle if needed
-      const header = document.querySelector('.site-header');
-      if (header && window.innerWidth < 1024) {
-        this.addMobileMenuToggle(header);
+      this.toggle = document.querySelector('.mobile-menu-toggle');
+      this.nav = document.querySelector('.header-nav');
+      this.sidebar = document.querySelector('.sidebar-nav');
+      this.overlay = null;
+      
+      if (this.toggle && this.nav) {
+        this.init();
       }
     }
 
-    addMobileMenuToggle(header) {
-      const nav = header.querySelector('.header-nav');
-      if (!nav) return;
-
-      // Create toggle button
-      const toggle = document.createElement('button');
-      toggle.className = 'mobile-menu-toggle';
-      toggle.setAttribute('aria-label', 'Otevřít menu');
-      toggle.innerHTML = `
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      `;
-
-      Object.assign(toggle.style, {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '0.5rem',
-        background: 'transparent',
-        border: 'none',
-        cursor: 'pointer',
-        color: '#64748b'
+    init() {
+      this.createOverlay();
+      
+      this.toggle.addEventListener('click', () => {
+        this.toggleMenu();
       });
 
-      // Insert toggle button
-      const inner = header.querySelector('.header-inner');
-      inner.insertBefore(toggle, nav);
-
-      // Toggle menu
-      toggle.addEventListener('click', () => {
-        nav.classList.toggle('mobile-open');
+      this.overlay.addEventListener('click', () => {
+        this.closeMenu();
       });
+
+      // Close on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          this.closeMenu();
+        }
+      });
+
+      // Close menu when a nav link is clicked
+      this.nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          this.closeMenu();
+        });
+      });
+    }
+
+    createOverlay() {
+      this.overlay = document.createElement('div');
+      this.overlay.className = 'mobile-overlay';
+      document.body.appendChild(this.overlay);
+    }
+
+    toggleMenu() {
+      const isOpen = document.body.classList.toggle('mobile-menu-open');
+      this.toggle.setAttribute('aria-expanded', isOpen);
+    }
+
+    closeMenu() {
+      document.body.classList.remove('mobile-menu-open');
+      this.toggle.setAttribute('aria-expanded', 'false');
     }
   }
 
