@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ukázka všech HTML prvků dostupných v šabloně Knowledge Base">
+  <title>HTML Prvky - Knowledge Base</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom SCSS compiled CSS -->
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#2563eb"/>
+          <path d="M8 12h16M8 16h16M8 20h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Docs</span>
+      </a>
+      
+      <div class="header-search">
+        <input type="search" placeholder="Hledat v dokumentaci..." aria-label="Hledat">
+      </div>
+      
+      <nav class="header-nav">
+        <a href="topic.html">Témata</a>
+        <a href="demo-elements.html" class="active">Ukázky</a>
+        <a href="#">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="main-wrapper">
+    
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar-nav" role="navigation" aria-label="Hlavní navigace">
+      <div class="nav-section">
+        <div class="nav-title">HTML Prvky</div>
+        <nav>
+          <ul>
+            <li><a href="#typografie">Typografie</a></li>
+            <li><a href="#seznamy">Seznamy</a></li>
+            <li><a href="#citace">Citace</a></li>
+            <li><a href="#kod">Kód</a></li>
+            <li><a href="#tabulky">Tabulky</a></li>
+            <li><a href="#obrazky">Obrázky</a></li>
+            <li><a href="#formulare">Formuláře</a></li>
+            <li><a href="#interaktivni">Interaktivní</a></li>
+            <li><a href="#semanticke">Sémantické</a></li>
+            <li><a href="#ostatni">Ostatní</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+      <div class="user-content" id="content">
+        
+        <h1>HTML Prvky - Kompletní reference</h1>
+        
+        <p>Tato stránka obsahuje ukázky všech HTML prvků, které jsou automaticky stylovány v kontejneru <code>.user-content</code>. Žádné třídy nebo inline styly nejsou potřeba - styly jsou aplikovány přímo na elementy.</p>
+
+        <!-- ========================================== -->
+        <!-- TYPOGRAPHY -->
+        <!-- ========================================== -->
+        
+        <h2 id="typografie">Typografie</h2>
+        
+        <h3>Nadpisy H1-H6</h3>
+        
+        <h1>Nadpis první úrovně (H1)</h1>
+        <p>Nadpis H1 by měl být na stránce pouze jeden a měl by obsahovat hlavní název dokumentu. Má největší velikost a nejvýraznější styl.</p>
+        
+        <h2>Nadpis druhé úrovně (H2)</h2>
+        <p>Nadpisy H2 slouží k rozdělení obsahu do hlavních sekcí. Jsou podtržené a mají výrazný okraj nahoře.</p>
+        
+        <h3>Nadpis třetí úrovně (H3)</h3>
+        <p>Používá se pro podsekce v rámci H2. Menší velikost, ale stále výrazný.</p>
+        
+        <h4>Nadpis čtvrté úrovně (H4)</h4>
+        <p>Pro další členění obsahu. Použijte pro detailnější strukturu.</p>
+        
+        <h5>Nadpis páté úrovně (H5)</h5>
+        <p>Pro velmi detailní členění. Má podobnou velikost jako běžný text, ale je tučný.</p>
+        
+        <h6>NADPIS ŠESTÉ ÚROVNĚ (H6)</h6>
+        <p>H6 je nejmenší nadpis, často používaný pro popisky nebo velmi specifické sekce. Je psán verzálkami.</p>
+        
+        <hr>
+        
+        <h3>Odstavce a text</h3>
+        
+        <p>Toto je běžný odstavec. Odstavce mají nastavenou optimální délku řádku pro čitelnost a patřičné řádkování. Text je nastaven tak, aby byl dobře čitelný na všech zařízeních.</p>
+        
+        <p>Druhý odstavec demonstruje, že odstavce mají mezi sebou patřičné odsazení. Každý odstavec by měl obsahovat jednu hlavní myšlenku nebo téma pro lepší čitelnost.</p>
+        
+        <h3>Textové formátování</h3>
+        
+        <p>V textu můžete používat <strong>tučný text</strong> pomocí elementu <code>&lt;strong&gt;</code> nebo <b>tučný text</b> pomocí <code>&lt;b&gt;</code>.</p>
+        
+        <p>Kurzíva je možná pomocí <em>elementu em</em> nebo <i>elementu i</i>.</p>
+        
+        <p>Můžete také použít <small>menší text</small> pro poznámky pod čarou.</p>
+        
+        <p><mark>Zvýrazněný text</mark> pomocí elementu <code>&lt;mark&gt;</code> přitáhne pozornost.</p>
+        
+        <p><del>Smazaný text</del> a <ins>vložený text</ins> pro sledování změn.</p>
+        
+        <p>Dolní index: H<sub>2</sub>O a horní index: E = mc<sup>2</sup>.</p>
+        
+        <p><abbr title="Application Programming Interface">API</abbr> - zkratka s vysvětlením při najetí myší.</p>
+        
+        <p><time datetime="2024-01-15">15. ledna 2024</time> - sémantický element pro datum.</p>
+        
+        <p><data value="39817">Výsledné skóre</data> - strojově čitelná data.</p>
+        
+        <hr>
+        
+        <h3>Odkazy</h3>
+        
+        <p>Toto je <a href="https://example.com">standardní odkaz</a>. Odkazy mají barvu primární barvy a při najetí se podtrhnou.</p>
+        
+        <p>Odkazy mohou vést i na <a href="#typografie">interní kotvy</a> na stejné stránce.</p>
+
+        <!-- ========================================== -->
+        <!-- LISTS -->
+        <!-- ========================================== -->
+        
+        <h2 id="seznamy">Seznamy</h2>
+        
+        <h3>Nečíslovaný seznam</h3>
+        
+        <ul>
+          <li>Položka první úrovně</li>
+          <li>Další položka první úrovně
+            <ul>
+              <li>Položka druhé úrovně</li>
+              <li>Další položka druhé úrovně
+                <ul>
+                  <li>Položka třetí úrovně</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Poslední položka první úrovně</li>
+        </ul>
+        
+        <h3>Číslovaný seznam</h3>
+        
+        <ol>
+          <li>První krok instalace</li>
+          <li>Druhý krok
+            <ol>
+              <li>Podkrok 2.1</li>
+              <li>Podkrok 2.2</li>
+            </ol>
+          </li>
+          <li>Třetí krok</li>
+          <li>Čtvrtý krok</li>
+        </ol>
+        
+        <h3>Definiční seznam</h3>
+        
+        <dl>
+          <dt>API</dt>
+          <dd>Application Programming Interface - rozhraní pro komunikaci mezi aplikacemi</dd>
+          
+          <dt>REST</dt>
+          <dd>Representational State Transfer - architektonický styl pro webové služby</dd>
+          
+          <dt>JSON</dt>
+          <dd>JavaScript Object Notation - formát pro výměnu dat</dd>
+        </dl>
+        
+        <h3>Definiční seznam - Glosář styl</h3>
+        
+        <dl class="glossary">
+          <dt>Endpoint</dt>
+          <dd>Koncový bod API, URL adresa pro přístup ke konkrétní funkci</dd>
+          
+          <dt>Webhook</dt>
+          <dd>Mechanismus pro asynchronní notifikace mezi systémy</dd>
+          
+          <dt>OAuth</dt>
+          <dd>Open standard for authorization - protokol pro autorizaci</dd>
+        </dl>
+
+        <!-- ========================================== -->
+        <!-- BLOCKQUOTES -->
+        <!-- ========================================== -->
+        
+        <h2 id="citace">Citace a boxy</h2>
+        
+        <h3>Standardní citace</h3>
+        
+        <blockquote>
+          <p>Jednoduchost je nejvyšší úroveň sofistikovanosti. Čím více věcí zjednodušíte, tím lépe porozumíte jejich podstatě.</p>
+          <cite>Leonardo da Vinci</cite>
+        </blockquote>
+        
+        <h3>Tip box</h3>
+        
+        <blockquote class="tip">
+          <p>Použijte klávesovou zkratku Ctrl+K pro rychlé vyhledávání v dokumentaci.</p>
+        </blockquote>
+        
+        <h3>Poznámka</h3>
+        
+        <blockquote class="note">
+          <p>Tato funkce je dostupná od verze 2.0. Ujistěte se, že používáte aktuální verzi.</p>
+        </blockquote>
+        
+        <h3>Varování</h3>
+        
+        <blockquote class="warning">
+          <p>Před smazáním dat se ujistěte, že máte vytvořenou zálohu. Tato akce je nevratná.</p>
+        </blockquote>
+        
+        <h3>Danger box</h3>
+        
+        <blockquote class="danger">
+          <p>Nikdy nesdílejte své API klíče veřejně. Mohou být zneužity k neautorizovanému přístupu.</p>
+        </blockquote>
+        
+        <h3>Inline citace</h3>
+        
+        <p>Jak řekl Albert Einstein: <q>Fantazie je důležitější než vědění.</q></p>
+
+        <!-- ========================================== -->
+        <!-- CODE -->
+        <!-- ========================================== -->
+        
+        <h2 id="kod">Kód</h2>
+        
+        <h3>Inline kód</h3>
+        
+        <p>Použijte funkci <code>console.log()</code> pro výpis do konzole. Proměnné se deklarují pomocí <code>const</code>, <code>let</code> nebo <code>var</code>.</p>
+        
+        <h3>Blok kódu</h3>
+        
+        <pre data-lang="javascript"><code>// Příklad funkce v JavaScriptu
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+// Použití
+const message = greet('World');
+console.log(message); // "Hello, World!"</code></pre>
+        
+        <pre data-lang="python"><code># Příklad v Pythonu
+def calculate_fibonacci(n):
+    if n <= 1:
+        return n
+    return calculate_fibonacci(n - 1) + calculate_fibonacci(n - 2)
+
+# Výpočet prvních 10 čísel
+for i in range(10):
+    print(f"F({i}) = {calculate_fibonacci(i)}")</code></pre>
+        
+        <pre data-lang="bash"><code>#!/bin/bash
+# Instalační skript
+
+echo "Instaluje se aplikace..."
+npm install
+npm run build
+npm start
+
+echo "Instalace dokončena!"</code></pre>
+        
+        <pre data-lang="json"><code>{
+  "name": "knowledge-base",
+  "version": "1.0.0",
+  "description": "Centrální dokumentační systém",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  }
+}</code></pre>
+        
+        <h3>Klávesové zkratky</h3>
+        
+        <p>Stiskněte <kbd>Ctrl</kbd> + <kbd>C</kbd> pro kopírování a <kbd>Ctrl</kbd> + <kbd>V</kbd> pro vložení.</p>
+        
+        <p>Pro rychlé vyhledávání použijte <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+        
+        <h3>Sample output</h3>
+        
+        <p>Výstup programu: <samp>Process completed successfully in 2.5 seconds.</samp></p>
+        
+        <h3>Proměnné</h3>
+        
+        <p>Použijte proměnnou <var>x</var> pro souřadnici a <var>y</var> pro osu Y.</p>
+
+        <!-- ========================================== -->
+        <!-- TABLES -->
+        <!-- ========================================== -->
+        
+        <h2 id="tabulky">Tabulky</h2>
+        
+        <h3>Základní tabulka</h3>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Název</th>
+              <th>Popis</th>
+              <th>Cena</th>
+              <th>Skladem</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Produkt A</td>
+              <td>Základní verze produktu</td>
+              <td>1 200 Kč</td>
+              <td>Ano</td>
+            </tr>
+            <tr>
+              <td>Produkt B</td>
+              <td>Profesionální verze s rozšířenými funkcemi</td>
+              <td>2 500 Kč</td>
+              <td>Ano</td>
+            </tr>
+            <tr>
+              <td>Produkt C</td>
+              <td>Enterprise verze pro velké organizace</td>
+              <td>5 000 Kč</td>
+              <td>Ne</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">Ceny jsou uvedeny bez DPH. Minimální objednávka 1 ks.</td>
+            </tr>
+          </tfoot>
+          <caption>Tabulka produktů s ceníkem</caption>
+        </table>
+        
+        <h3>Tabulka s kódem</h3>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Metoda</th>
+              <th>Endpoint</th>
+              <th>Popis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>GET</code></td>
+              <td><code>/api/users</code></td>
+              <td>Získá seznam všech uživatelů</td>
+            </tr>
+            <tr>
+              <td><code>POST</code></td>
+              <td><code>/api/users</code></td>
+              <td>Vytvoří nového uživatele</td>
+            </tr>
+            <tr>
+              <td><code>PUT</code></td>
+              <td><code>/api/users/:id</code></td>
+              <td>Aktualizuje existujícího uživatele</td>
+            </tr>
+            <tr>
+              <td><code>DELETE</code></td>
+              <td><code>/api/users/:id</code></td>
+              <td>Smaže uživatele</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- ========================================== -->
+        <!-- IMAGES -->
+        <!-- ========================================== -->
+        
+        <h2 id="obrazky">Obrázky a média</h2>
+        
+        <h3>Základní obrázek</h3>
+        
+        <img src="https://via.placeholder.com/800x400/e2e8f0/64748b?text=Ukázkový+obrázek" alt="Ukázkový obrázek">
+        
+        <h3>Obrázek s popiskem (Figure)</h3>
+        
+        <figure>
+          <img src="https://via.placeholder.com/800x450/e2e8f0/64748b?text=Diagram+architektury" alt="Diagram architektury systému">
+          <figcaption>Obrázek 1: Schéma architektury microservices</figcaption>
+        </figure>
+        
+        <h3>Picture element</h3>
+        
+        <picture>
+          <source srcset="https://via.placeholder.com/800x400/2563eb/ffffff?text=Moderní+formát" type="image/webp">
+          <img src="https://via.placeholder.com/800x400/2563eb/ffffff?text=Fallback+obrázek" alt="Responzivní obrázek">
+        </picture>
+
+        <!-- ========================================== -->
+        <!-- FORMS -->
+        <!-- ========================================== -->
+        
+        <h2 id="formulare">Formuláře</h2>
+        
+        <h3>Základní formulář</h3>
+        
+        <form>
+          <label for="name">Jméno a příjmení</label>
+          <input type="text" id="name" name="name" placeholder="Jan Novák">
+          
+          <label for="email">E-mailová adresa</label>
+          <input type="email" id="email" name="email" placeholder="jan.novak@example.com">
+          
+          <label for="password">Heslo</label>
+          <input type="password" id="password" name="password" placeholder="••••••••">
+          
+          <label for="phone">Telefonní číslo</label>
+          <input type="tel" id="phone" name="phone" placeholder="+420 123 456 789">
+          
+          <label for="url">Webová stránka</label>
+          <input type="url" id="url" name="url" placeholder="https://example.com">
+          
+          <label for="search">Vyhledávání</label>
+          <input type="search" id="search" name="search" placeholder="Hledat...">
+          
+          <label for="number">Číslo</label>
+          <input type="number" id="number" name="number" min="0" max="100" value="50">
+          
+          <button type="submit">Odeslat formulář</button>
+        </form>
+        
+        <h3>Datum a čas</h3>
+        
+        <form>
+          <label for="date">Datum</label>
+          <input type="date" id="date" name="date">
+          
+          <label for="time">Čas</label>
+          <input type="time" id="time" name="time">
+          
+          <label for="datetime">Datum a čas</label>
+          <input type="datetime-local" id="datetime" name="datetime">
+          
+          <label for="month">Měsíc</label>
+          <input type="month" id="month" name="month">
+          
+          <label for="week">Týden</label>
+          <input type="week" id="week" name="week">
+        </form>
+        
+        <h3>Textarea a select</h3>
+        
+        <form>
+          <label for="message">Zpráva</label>
+          <textarea id="message" name="message" placeholder="Napište svou zprávu..."></textarea>
+          
+          <label for="category">Kategorie</label>
+          <select id="category" name="category">
+            <option value="">Vyberte kategorii...</option>
+            <option value="1">Kategorie 1</option>
+            <option value="2">Kategorie 2</option>
+            <option value="3">Kategorie 3</option>
+          </select>
+        </form>
+        
+        <h3>Checkbox a radio</h3>
+        
+        <form>
+          <fieldset>
+            <legend>Zájmy</legend>
+            
+            <label>
+              <input type="checkbox" name="interests" value="tech"> Technologie
+            </label>
+            
+            <label>
+              <input type="checkbox" name="interests" value="design" checked> Design
+            </label>
+            
+            <label>
+              <input type="checkbox" name="interests" value="business"> Business
+            </label>
+          </fieldset>
+          
+          <fieldset>
+            <legend>Pohlaví</legend>
+            
+            <label>
+              <input type="radio" name="gender" value="m"> Muž
+            </label>
+            
+            <label>
+              <input type="radio" name="gender" value="f"> Žena
+            </label>
+            
+            <label>
+              <input type="radio" name="gender" value="other"> Jiné
+            </label>
+          </fieldset>
+        </form>
+        
+        <h3>Range a color</h3>
+        
+        <form>
+          <label for="range">Hlasitost</label>
+          <input type="range" id="range" name="range" min="0" max="100" value="50">
+          
+          <label for="color">Barva</label>
+          <input type="color" id="color" name="color" value="#2563eb">
+        </form>
+        
+        <h3>File upload</h3>
+        
+        <form>
+          <label for="file">Nahrát soubor</label>
+          <input type="file" id="file" name="file">
+        </form>
+        
+        <h3>Progress a meter</h3>
+        
+        <label>Stav nahrávání</label>
+        <progress value="70" max="100">70%</progress>
+        
+        <label>Využití disku</label>
+        <meter value="0.7" min="0" max="1">70%</meter>
+
+        <!-- ========================================== -->
+        <!-- INTERACTIVE -->
+        <!-- ========================================== -->
+        
+        <h2 id="interaktivni">Interaktivní prvky</h2>
+        
+        <h3>Details/Summary</h3>
+        
+        <details>
+          <summary>Klikněte pro zobrazení detailů</summary>
+          <p>Tento obsah je ve výchozím stavu skrytý. Uživatel ho může zobrazit nebo skrýt kliknutím na nadpis.</p>
+          <p>Může obsahovat jakýkoliv HTML obsah včetně dalších prvků.</p>
+        </details>
+        
+        <details open>
+          <summary>Ve výchozím stavu otevřené</summary>
+          <p>Tento detail je otevřený díky atributu <code>open</code>.</p>
+        </details>
+        
+        <details>
+          <summary>Kód s příkladem</summary>
+          <pre data-lang="javascript"><code>function example() {
+  console.log('Tento kód je uvnitř details elementu');
+}</code></pre>
+        </details>
+        
+        <h3>Dialog</h3>
+        
+        <dialog id="demo-dialog">
+          <header>
+            <h3>Ukázkový dialog</h3>
+            <button onclick="document.getElementById('demo-dialog').close()">×</button>
+          </header>
+          <div>
+            <p>Toto je ukázkový modalní dialog. Může obsahovat jakýkoliv obsah.</p>
+          </div>
+          <footer>
+            <button onclick="document.getElementById('demo-dialog').close()">Zavřít</button>
+          </footer>
+        </dialog>
+        
+        <button onclick="document.getElementById('demo-dialog').showModal()">Otevřít dialog</button>
+
+        <!-- ========================================== -->
+        <!-- SEMANTIC -->
+        <!-- ========================================== -->
+        
+        <h2 id="semanticke">Sémantické sekce</h2>
+        
+        <h3>Article</h3>
+        
+        <article>
+          <h4>Samostatný článek</h4>
+          <p>Element <code>&lt;article&gt;</code> slouží pro samostatný obsah, který by mohl existovat nezávisle na zbytku stránky. Například blogový příspěvek nebo novinka.</p>
+        </article>
+        
+        <h3>Section</h3>
+        
+        <section>
+          <h4>Sekce obsahu</h4>
+          <p>Element <code>&lt;section&gt;</code> slouží pro seskupení tematicky souvisejícího obsahu. Obvykle obsahuje nadpis.</p>
+        </section>
+        
+        <h3>Aside</h3>
+        
+        <aside>
+          <h4>Vedlejší poznámka</h4>
+          <p>Element <code>&lt;aside&gt;</code> obsahuje obsah nepřímo související s hlavním obsahem. Často se používá pro poznámky, tipy nebo doplňkové informace.</p>
+        </aside>
+        
+        <h3>Address</h3>
+        
+        <address>
+          <p><strong>Kontakt:</strong></p>
+          <p>Jan Novák<br>
+          Ulice 123<br>
+          110 00 Praha 1</p>
+          <p>E-mail: <a href="mailto:jan.novak@example.com">jan.novak@example.com</a></p>
+          <p>Tel: <a href="tel:+420123456789">+420 123 456 789</a></p>
+        </address>
+
+        <!-- ========================================== -->
+        <!-- VIDEO EMBED -->
+        <!-- ========================================== -->
+        
+        <h2 id="video">Video embed</h2>
+        
+        <h3>YouTube video</h3>
+        
+        <p>Pro vložení YouTube videa použijte responsivní kontejner s třídou <code>.video-embed</code>:</p>
+        
+        <div class="video-embed">
+          <div class="video-wrapper">
+            <iframe 
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+              title="YouTube video player" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption>Video: Ukázkové YouTube video</figcaption>
+        </div>
+        
+        <h4>Kód pro vložení</h4>
+        
+        <pre data-lang="html"><code>&lt;div class="video-embed"&gt;
+  &lt;div class="video-wrapper"&gt;
+    &lt;iframe 
+      src="https://www.youtube.com/embed/VIDEO_ID" 
+      title="Název videa" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen&gt;
+    &lt;/iframe&gt;
+  &lt;/div&gt;
+  &lt;figcaption&gt;Popis videa&lt;/figcaption&gt;
+&lt;/div&gt;</code></pre>
+
+        <!-- ========================================== -->
+        <!-- DOWNLOAD SECTION -->
+        <!-- ========================================== -->
+        
+        <h2 id="downloads">Soubory ke stažení</h2>
+        
+        <p>Pro sekci souborů ke stažení použijte kontejner <code>.download-section</code>:</p>
+        
+        <div class="download-section">
+          <div class="download-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Soubory ke stažení
+          </div>
+          <ul class="download-list">
+            <li class="download-item">
+              <div class="file-info">
+                <div class="file-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                  </svg>
+                </div>
+                <div class="file-details">
+                  <div class="file-name">dokumentace.pdf</div>
+                  <div class="file-meta">PDF • 2.4 MB • Aktualizováno 15. 1. 2024</div>
+                </div>
+              </div>
+              <a href="#" class="download-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Stáhnout
+              </a>
+            </li>
+            <li class="download-item">
+              <div class="file-info">
+                <div class="file-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="3" y1="9" x2="21" y2="9"/>
+                    <line x1="9" y1="21" x2="9" y2="9"/>
+                  </svg>
+                </div>
+                <div class="file-details">
+                  <div class="file-name">vzorova-data.xlsx</div>
+                  <div class="file-meta">Excel • 156 KB • Aktualizováno 10. 1. 2024</div>
+                </div>
+              </div>
+              <a href="#" class="download-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Stáhnout
+              </a>
+            </li>
+            <li class="download-item">
+              <div class="file-info">
+                <div class="file-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                  </svg>
+                </div>
+                <div class="file-details">
+                  <div class="file-name">zdrojove-kody.zip</div>
+                  <div class="file-meta">ZIP • 4.8 MB • Aktualizováno 5. 1. 2024</div>
+                </div>
+              </div>
+              <a href="#" class="download-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Stáhnout
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <h4>Kód pro sekci download</h4>
+        
+        <pre data-lang="html"><code>&lt;div class="download-section"&gt;
+  &lt;div class="download-title"&gt;
+    &lt;svg&gt;...&lt;/svg&gt;
+    Soubory ke stažení
+  &lt;/div&gt;
+  &lt;ul class="download-list"&gt;
+    &lt;li class="download-item"&gt;
+      &lt;div class="file-info"&gt;
+        &lt;div class="file-icon"&gt;...&lt;/div&gt;
+        &lt;div class="file-details"&gt;
+          &lt;div class="file-name"&gt;nazev-souboru.pdf&lt;/div&gt;
+          &lt;div class="file-meta"&gt;PDF • 2.4 MB&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;a href="cesta/k/souboru.pdf" class="download-btn"&gt;Stáhnout&lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+        
+        <h3>Jednoduchý download link</h3>
+        
+        <p>Pro jednoduchý odkaz na stažení použijte třídu <code>.download-link</code>:</p>
+        
+        <a href="#" class="download-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Stáhnout dokumentaci (PDF)
+        </a>
+
+        <!-- ========================================== -->
+        <!-- OTHER -->
+        <!-- ========================================== -->
+        
+        <h2 id="ostatni">Ostatní prvky</h2>
+        
+        <h3>Horizontal Rule</h3>
+        
+        <p>Standardní oddělovač:</p>
+        <hr>
+        
+        <p>Section oddělovač:</p>
+        <hr class="section-divider">
+        
+        <h3>Footnotes</h3>
+        
+        <p>Tento text obsahuje poznámku pod čarou<sup><a href="#fn1" id="fn1-ref">1</a></sup>. Další poznámka je zde<sup><a href="#fn2" id="fn2-ref">2</a></sup>.</p>
+        
+        <div class="footnotes">
+          <ol>
+            <li id="fn1">
+              <p>Toto je první poznámka pod čarou. Obsahuje dodatečné informace k textu. <a href="#fn1-ref">↩</a></p>
+            </li>
+            <li id="fn2">
+              <p>Druhá poznámka pod čarou s dalším vysvětlením. <a href="#fn2-ref">↩</a></p>
+            </li>
+          </ol>
+        </div>
+        
+        <h3>Disabled stav</h3>
+        
+        <form>
+          <label for="disabled-input">Zakázané pole</label>
+          <input type="text" id="disabled-input" disabled value="Toto pole je zakázáno">
+          
+          <button disabled>Zakázané tlačítko</button>
+        </form>
+        
+        <h3>Readonly stav</h3>
+        
+        <form>
+          <label for="readonly-input">Pouze pro čtení</label>
+          <input type="text" id="readonly-input" readonly value="Tento text nelze upravit">
+        </form>
+        
+        <hr class="section-divider">
+        
+        <h2>Kompletní seznam podporovaných prvků</h2>
+        
+        <h3>Textové prvky</h3>
+        <ul>
+          <li><code>&lt;h1&gt;</code> - <code>&lt;h6&gt;</code> - Nadpisy</li>
+          <li><code>&lt;p&gt;</code> - Odstavec</li>
+          <li><code>&lt;br&gt;</code> - Zalomení řádku</li>
+          <li><code>&lt;hr&gt;</code> - Vodorovná čára</li>
+          <li><code>&lt;strong&gt;</code>, <code>&lt;b&gt;</code> - Tučný text</li>
+          <li><code>&lt;em&gt;</code>, <code>&lt;i&gt;</code> - Kurzíva</li>
+          <li><code>&lt;small&gt;</code> - Menší text</li>
+          <li><code>&lt;mark&gt;</code> - Zvýrazněný text</li>
+          <li><code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code> - Smazaný/vložený text</li>
+          <li><code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code> - Dolní/horní index</li>
+          <li><code>&lt;abbr&gt;</code> - Zkratka</li>
+          <li><code>&lt;q&gt;</code> - Inline citace</li>
+          <li><code>&lt;cite&gt;</code> - Citace zdroje</li>
+          <li><code>&lt;time&gt;</code> - Datum/čas</li>
+          <li><code>&lt;data&gt;</code> - Strojová data</li>
+          <li><code>&lt;var&gt;</code> - Proměnná</li>
+        </ul>
+        
+        <h3>Seznamy</h3>
+        <ul>
+          <li><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code> - Seznamy</li>
+          <li><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code> - Definiční seznam</li>
+        </ul>
+        
+        <h3>Citace a kód</h3>
+        <ul>
+          <li><code>&lt;blockquote&gt;</code> - Bloková citace</li>
+          <li><code>&lt;code&gt;</code> - Inline kód</li>
+          <li><code>&lt;pre&gt;</code> - Blok kódu</li>
+          <li><code>&lt;kbd&gt;</code> - Klávesová zkratka</li>
+          <li><code>&lt;samp&gt;</code> - Výstup programu</li>
+        </ul>
+        
+        <h3>Tabulky a obrázky</h3>
+        <ul>
+          <li><code>&lt;table&gt;</code> a související elementy</li>
+          <li><code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code></li>
+          <li><code>&lt;img&gt;</code>, <code>&lt;picture&gt;</code></li>
+        </ul>
+        
+        <h3>Formuláře</h3>
+        <ul>
+          <li><code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code></li>
+          <li><code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code></li>
+          <li><code>&lt;select&gt;</code>, <code>&lt;option&gt;</code></li>
+          <li><code>&lt;button&gt;</code></li>
+          <li><code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code></li>
+        </ul>
+        
+        <h3>Interaktivní a sémantické</h3>
+        <ul>
+          <li><code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code></li>
+          <li><code>&lt;dialog&gt;</code></li>
+          <li><code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code></li>
+          <li><code>&lt;address&gt;</code></li>
+        </ul>
+        
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-section">
+        <h4>Dokumentace</h4>
+        <ul>
+          <li><a href="topic.html">Začínáme</a></li>
+          <li><a href="topic.html">API Reference</a></li>
+          <li><a href="demo-elements.html">HTML Prvky</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Zdroje</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Podpora</h4>
+        <ul>
+          <li><a href="#">Komunita</a></li>
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Knowledge Base. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

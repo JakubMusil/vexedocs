@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Téma dokumentace - Kompletní průvodce">
+  <title>Začínáme - Knowledge Base</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#6366f1"/>
+          <path d="M8 12h16M8 16h16M8 20h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Docs</span>
+      </a>
+      
+      <div class="header-search">
+        <div class="search-wrapper">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="search" placeholder="Hledat v dokumentaci..." aria-label="Hledat">
+        </div>
+      </div>
+      
+      <nav class="header-nav">
+        <a href="topic.html">Témata</a>
+        <a href="demo-elements.html">Ukázky</a>
+        <a href="#">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Layout with Sidebar -->
+  <div class="main-wrapper with-toc">
+    
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar-nav" role="navigation" aria-label="Hlavní navigace">
+      <div class="nav-section">
+        <div class="nav-title">Začínáme</div>
+        <nav>
+          <ul>
+            <li><a href="topic.html" class="active">Úvod</a></li>
+            <li><a href="topic.html">Instalace</a></li>
+            <li><a href="topic.html">Rychlý start</a></li>
+            <li><a href="topic.html">Konfigurace</a></li>
+          </ul>
+        </nav>
+      </div>
+      
+      <div class="nav-section">
+        <div class="nav-title">Základy</div>
+        <nav>
+          <ul>
+            <li><a href="topic.html">Autentizace</a></li>
+            <li><a href="topic.html">Požadavky</a></li>
+            <li><a href="topic.html">Odpovědi</a></li>
+            <li><a href="topic.html">Chyby</a></li>
+            <li>
+              <a href="topic.html">Pokročilé</a>
+              <ul>
+                <li><a href="topic.html">Rate Limiting</a></li>
+                <li><a href="topic.html">Pagination</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <div class="nav-section">
+        <div class="nav-title">API Reference</div>
+        <nav>
+          <ul>
+            <li><a href="topic.html">Endpoints</a></li>
+            <li><a href="topic.html">Models</a></li>
+            <li><a href="topic.html">Webhooks</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+      <div class="user-content" id="content">
+        
+        <h1>Začínáme s dokumentací</h1>
+        
+        <p>Vítejte v naší centrální znalostní bázi. Tento dokument vám poskytne kompletní přehled o tom, jak efektivně pracovat s naším systémem. Najdete zde návody, ukázky kódu a doporučené postupy.</p>
+        
+        <h2 id="co-je-knowledge-base">Co je Knowledge Base?</h2>
+        
+        <p>Knowledge Base je centralizovaný systém pro správu a sdílení znalostí v rámci organizace. Umožňuje strukturovanou organizaci dokumentace, rychlé vyhledávání v obsahu a verzování změn.</p>
+        
+        <blockquote class="tip">
+          <p>Pro rychlé vyhledávání použijte klávesovou zkratku <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+        </blockquote>
+        
+        <h2 id="prvni-kroky">První kroky</h2>
+        
+        <p>Než začnete pracovat se systémem, ujistěte se, že máte splněny následující předpoklady:</p>
+        
+        <h3 id="systemove-pozadavky">Systémové požadavky</h3>
+        
+        <p>Pro běh aplikace potřebujete:</p>
+        
+        <ol>
+          <li>Operační systém: Windows 10+, macOS 10.15+, nebo Linux</li>
+          <li>Node.js verze 18.0 nebo vyšší</li>
+          <li>Minimálně 4GB RAM (doporučeno 8GB)</li>
+          <li>1GB volného místa na disku</li>
+        </ol>
+        
+        <h3 id="instalace">Instalace</h3>
+        
+        <p>Instalaci provedete pomocí následujícího příkazu:</p>
+        
+        <pre data-lang="bash"><code># Instalace pomocí npm
+npm install @knowledge/base
+
+# nebo pomocí yarn
+yarn add @knowledge/base</code></pre>
+        
+        <h4 id="overeni-instalace">Ověření instalace</h4>
+        
+        <p>Po instalaci můžete ověřit správnost nastavení:</p>
+        
+        <pre data-lang="bash"><code># Zobrazení verze
+kb --version
+
+# Spuštění diagnostiky
+kb doctor</code></pre>
+        
+        <h2 id="konfigurace">Konfigurace</h2>
+        
+        <p>Základní konfigurace se provádí v souboru <code>kb.config.js</code>:</p>
+        
+        <pre data-lang="javascript"><code>// kb.config.js
+module.exports = {
+  name: 'Moje dokumentace',
+  baseUrl: 'https://docs.example.com',
+  language: 'cs',
+  
+  search: {
+    enabled: true,
+    indexOnBuild: true
+  }
+};</code></pre>
+        
+        <h3 id="promenne-prostredi">Proměnné prostředí</h3>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Proměnná</th>
+              <th>Popis</th>
+              <th>Výchozí hodnota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>KB_PORT</code></td>
+              <td>Port aplikace</td>
+              <td><code>3000</code></td>
+            </tr>
+            <tr>
+              <td><code>KB_HOST</code></td>
+              <td>Hostname</td>
+              <td><code>localhost</code></td>
+            </tr>
+            <tr>
+              <td><code>KB_API_KEY</code></td>
+              <td>API klíč</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <h2 id="prace-s-obsahem">Práce s obsahem</h2>
+        
+        <p>Obsah dokumentace je strukturován do témat a podtémat. Každé téma může obsahovat:</p>
+        
+        <dl>
+          <dt>Nadpisy</dt>
+          <dd>Strukturované pomocí H1-H6 pro hierarchickou organizaci</dd>
+          
+          <dt>Odstavce</dt>
+          <dd>Základní textový obsah s podporou formátování</dd>
+          
+          <dt>Kód</dt>
+          <dd>Inline kód a bloky kódu se zvýrazněním syntaxe</dd>
+        </dl>
+        
+        <h3 id="ukladani-a-verzovani">Ukládání a verzování</h3>
+        
+        <p>Všechny změny v dokumentaci jsou automaticky verzovány:</p>
+        
+        <details>
+          <summary>Zobrazit historii změn</summary>
+          <ul>
+            <li><time datetime="2024-01-15">15. ledna 2024</time> - Přidána sekce o konfiguraci</li>
+            <li><time datetime="2024-01-10">10. ledna 2024</time> - Aktualizace instalace</li>
+            <li><time datetime="2024-01-05">5. ledna 2024</time> - První verze dokumentu</li>
+          </ul>
+        </details>
+        
+        <h2 id="dalsi-kroky">Další kroky</h2>
+        
+        <p>Po úspěšné instalaci můžete pokračovat:</p>
+        
+        <ol>
+          <li>Vytvořením prvního dokumentu v sekci <a href="#">Tvorba obsahu</a></li>
+          <li>Nastavením týmových oprávnění v <a href="#">Správa uživatelů</a></li>
+          <li>Integrací s externími nástroji v sekci <a href="#">Integrace</a></li>
+        </ol>
+        
+        <aside>
+          <h4>Potřebujete pomoc?</h4>
+          <p>Navštivte naši <a href="#">komunitu</a> nebo <a href="#">kontaktujte podporu</a>.</p>
+        </aside>
+        
+        <hr>
+        
+        <h2 id="glossary">Glosář termínů</h2>
+        
+        <dl class="glossary">
+          <dt>API</dt>
+          <dd>Application Programming Interface - rozhraní pro komunikaci mezi aplikacemi</dd>
+          
+          <dt>Endpoint</dt>
+          <dd>Koncový bod API, URL adresa pro přístup ke konkrétní funkci</dd>
+          
+          <dt>Webhook</dt>
+          <dd>Mechanismus pro asynchronní notifikace mezi systémy</dd>
+        </dl>
+        
+      </div>
+    </main>
+
+    <!-- Right Sidebar - Table of Contents -->
+    <aside class="toc-nav" role="navigation" aria-label="Obsah stránky">
+      <div class="toc-title">Na této stránce</div>
+      <ul id="toc-list">
+        <!-- Generated by JavaScript -->
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-section">
+        <h4>Dokumentace</h4>
+        <ul>
+          <li><a href="topic.html">Začínáme</a></li>
+          <li><a href="topic.html">API Reference</a></li>
+          <li><a href="demo-elements.html">HTML Prvky</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Zdroje</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Podpora</h4>
+        <ul>
+          <li><a href="#">Komunita</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Knowledge Base</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

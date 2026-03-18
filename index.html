@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Centrální znalostní báze a dokumentace">
+  <title>Knowledge Base - Centrální dokumentace</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#6366f1"/>
+          <path d="M8 12h16M8 16h16M8 20h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Docs</span>
+      </a>
+      
+      <div class="header-search">
+        <div class="search-wrapper">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="search" placeholder="Hledat v dokumentaci..." aria-label="Hledat">
+        </div>
+      </div>
+      
+      <nav class="header-nav">
+        <a href="topic.html">Témata</a>
+        <a href="demo-elements.html">Ukázky</a>
+        <a href="#">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+    
+    <!-- Hero Section -->
+    <section class="home-hero">
+      <svg class="logo-large" viewBox="0 0 80 80" fill="none">
+        <rect width="80" height="80" rx="20" fill="#6366f1"/>
+        <path d="M20 30h40M20 40h40M20 50h25" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      
+      <h1>Centrální dokumentace</h1>
+      <p class="lead">
+        Vítejte v naší znalostní bázi. Najdete zde kompletní návody, dokumentaci API, 
+        pravidla a pokyny pro efektivní práci.
+      </p>
+    </section>
+
+    <!-- Search Section -->
+    <section class="home-search">
+      <div class="search-wrapper">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="search" placeholder="Zadejte hledaný výraz..." aria-label="Hledat v dokumentaci">
+      </div>
+      <div class="search-hints">
+        Stiskněte <kbd>Ctrl</kbd> + <kbd>K</kbd> pro rychlé vyhledávání
+      </div>
+    </section>
+
+    <!-- Topics & Shortcuts Section -->
+    <section class="home-sections">
+      
+      <!-- Topics Column -->
+      <div class="home-section">
+        <h2>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Témata
+        </h2>
+        
+        <div class="topic-list">
+          <a href="topic.html" class="topic-card">
+            <h3>Začínáme</h3>
+            <p>Úvodní průvodce a základní informace pro nové uživatele.</p>
+            <div class="topic-meta">
+              <span>12 článků</span>
+              <span>15 min čtení</span>
+            </div>
+          </a>
+          
+          <a href="topic.html" class="topic-card">
+            <h3>API Dokumentace</h3>
+            <p>Kompletní reference API endpointů s příklady.</p>
+            <div class="topic-meta">
+              <span>45 článků</span>
+              <span>2 hod čtení</span>
+            </div>
+          </a>
+          
+          <a href="topic.html" class="topic-card">
+            <h3>Integrace</h3>
+            <p>Návody pro integraci s externími systémy.</p>
+            <div class="topic-meta">
+              <span>8 článků</span>
+              <span>45 min čtení</span>
+            </div>
+          </a>
+          
+          <a href="topic.html" class="topic-card">
+            <h3>Best Practices</h3>
+            <p>Doporučené postupy a osvědčené praktiky.</p>
+            <div class="topic-meta">
+              <span>24 článků</span>
+              <span>1 hod čtení</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Shortcuts Column -->
+      <div class="home-section">
+        <h2>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          Rychlé odkazy
+        </h2>
+        
+        <div class="shortcut-list">
+          <a href="topic.html">Instalace</a>
+          <a href="topic.html">Konfigurace</a>
+          <a href="topic.html">Autentizace</a>
+          <a href="topic.html">Rate Limiting</a>
+          <a href="topic.html">Webhooks</a>
+          <a href="topic.html">Error Codes</a>
+          <a href="topic.html">Changelog</a>
+          <a href="topic.html">FAQ</a>
+          <a href="topic.html">Podpora</a>
+          <a href="demo-elements.html">HTML Prvky</a>
+        </div>
+        
+        <h2 style="margin-top: 1.5rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Populární otázky
+        </h2>
+        
+        <div class="topic-list">
+          <a href="topic.html" class="topic-card">
+            <h3>Jak začít s API?</h3>
+            <p>Rychlý start pro práci s naším API.</p>
+          </a>
+          
+          <a href="topic.html" class="topic-card">
+            <h3>Jak řešit chyby autentizace?</h3>
+            <p>Řešení nejčastějších problémů.</p>
+          </a>
+        </div>
+      </div>
+      
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-section">
+        <h4>Dokumentace</h4>
+        <ul>
+          <li><a href="topic.html">Začínáme</a></li>
+          <li><a href="topic.html">API Reference</a></li>
+          <li><a href="demo-elements.html">HTML Prvky</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Zdroje</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Podpora</h4>
+        <ul>
+          <li><a href="#">Komunita</a></li>
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Právní</h4>
+        <ul>
+          <li><a href="#">Podmínky</a></li>
+          <li><a href="#">Soukromí</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Knowledge Base</p>
+      <p>Vytvořeno s péčí</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
