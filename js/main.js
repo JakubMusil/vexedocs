@@ -205,12 +205,17 @@
     constructor(config) {
       this.config = config.search;
       this.inputs = document.querySelectorAll(this.config.inputSelector);
+      this.debounceTimer = null;
+      this.debounceDelay = 300;
+      this.minQueryLength = 2;
+      this.currentController = null;
       this.init();
     }
 
     init() {
       this.setupKeyboardShortcut();
       this.setupInputFocus();
+      this.setupAjaxSearch();
     }
 
     setupKeyboardShortcut() {
@@ -220,9 +225,10 @@
           e.preventDefault();
           this.focusFirstInput();
         }
-        
-        // Escape to blur
+
+        // Escape to close search results and blur
         if (e.key === 'Escape') {
+          this.closeAllResults();
           document.activeElement.blur();
         }
       });
@@ -233,10 +239,131 @@
         input.addEventListener('focus', () => {
           input.parentElement.classList.add('focused');
         });
-        
+
         input.addEventListener('blur', () => {
-          input.parentElement.classList.remove('focused');
+          // Delay to allow click on results
+          setTimeout(() => {
+            input.parentElement.classList.remove('focused');
+            this.closeResults(input);
+          }, 200);
         });
+      });
+    }
+
+    setupAjaxSearch() {
+      this.inputs.forEach(input => {
+        const resultsContainer = input.parentElement.querySelector('.search-results');
+        if (!resultsContainer) return;
+
+        input.addEventListener('input', () => {
+          const query = input.value.trim();
+
+          // Sync inputs: when one search input changes, update the others
+          const value = input.value;
+          this.inputs.forEach(other => {
+            if (other !== input) {
+              other.value = value;
+            }
+          });
+
+          if (this.debounceTimer) {
+            clearTimeout(this.debounceTimer);
+          }
+
+          if (query.length < this.minQueryLength) {
+            this.closeResults(input);
+            return;
+          }
+
+          this.debounceTimer = setTimeout(() => {
+            this.performSearch(query, resultsContainer);
+          }, this.debounceDelay);
+        });
+      });
+
+      // Close results when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-wrapper')) {
+          this.closeAllResults();
+        }
+      });
+    }
+
+    async performSearch(query, resultsContainer) {
+      // Abort previous request if still pending
+      if (this.currentController) {
+        this.currentController.abort();
+      }
+      this.currentController = new AbortController();
+
+      // Show loading state
+      resultsContainer.innerHTML = '<div class="search-loading">Vyhledávání...</div>';
+      resultsContainer.classList.add('active');
+
+      try {
+        const response = await fetch(
+          '/__vexeworks__/search/?q=' + encodeURIComponent(query),
+          { signal: this.currentController.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error('Chyba serveru');
+        }
+
+        const data = await response.json();
+        this.renderResults(data, resultsContainer);
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        resultsContainer.innerHTML = '<div class="search-empty">Nepodařilo se vyhledat. Zkuste to znovu.</div>';
+      } finally {
+        this.currentController = null;
+      }
+    }
+
+    renderResults(data, container) {
+      if (!data.results || data.results.length === 0) {
+        container.innerHTML = '<div class="search-empty">Žádné výsledky pro „' + this.escapeHtml(data.query) + '"</div>';
+        container.classList.add('active');
+        return;
+      }
+
+      const items = data.results.map(result => {
+        const typeLabel = result.type === 'page' ? 'Stránka' : 'Obsah';
+        const typeClass = result.type === 'page' ? 'type-page' : 'type-block';
+        return '<a href="' + this.escapeHtml(result.url) + '" class="search-result-item">' +
+          '<span class="search-result-type ' + typeClass + '">' + typeLabel + '</span>' +
+          '<span class="search-result-title">' + this.escapeHtml(result.title) + '</span>' +
+          '<span class="search-result-snippet">' + this.escapeHtml(result.snippet) + '</span>' +
+          '</a>';
+      }).join('');
+
+      container.innerHTML = items +
+        '<div class="search-footer">' + data.count + ' ' + this.pluralize(data.count) + ' pro „' + this.escapeHtml(data.query) + '"</div>';
+      container.classList.add('active');
+    }
+
+    pluralize(count) {
+      if (count === 1) return 'výsledek';
+      if (count >= 2 && count <= 4) return 'výsledky';
+      return 'výsledků';
+    }
+
+    escapeHtml(text) {
+      const div = document.createElement('div');
+      div.appendChild(document.createTextNode(text));
+      return div.innerHTML;
+    }
+
+    closeResults(input) {
+      const resultsContainer = input.parentElement.querySelector('.search-results');
+      if (resultsContainer) {
+        resultsContainer.classList.remove('active');
+      }
+    }
+
+    closeAllResults() {
+      document.querySelectorAll('.search-results').forEach((el) => {
+        el.classList.remove('active');
       });
     }
 
